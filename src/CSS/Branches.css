@@ -1,0 +1,80 @@
+/* src/components/Branches.css */
+
+.branches-container {
+    padding: 60px 40px;
+    background-color: #F8F8FF;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+}
+
+.branches-header {
+    font-size: 3rem;
+    color: #FFC0CB; /* Pink Header */
+    margin-bottom: 10px;
+}
+
+.branches-tagline {
+    font-size: 1.1rem;
+    color: #361800;
+    margin-bottom: 50px;
+}
+
+/* --- Branch Grid Layout (Professional) --- */
+.branch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* --- Individual Branch Card (Kawaii Design) --- */
+.branch-card {
+    background-color: #FFFFFF;
+    border: 3px solid; /* Dynamic color border */
+    border-radius: 20px; /* Soft edges */
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.branch-card:hover {
+    transform: translateY(-5px); /* Lift effect */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.branch-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.branch-name {
+    font-size: 1.8rem;
+    color: #361800;
+    margin-bottom: 15px;
+}
+
+.branch-details p {
+    margin: 5px 0;
+    color: #555;
+}
+
+/* --- Map Link Button --- */
+.map-link {
+    margin-top: 25px;
+    padding: 10px 20px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 25px; /* Pill shape for cuteness */
+    transition: opacity 0.2s ease;
+    
+    /* Background color is set dynamically in the JSX */
+}
+
+.map-link:hover {
+    opacity: 0.9;
+}

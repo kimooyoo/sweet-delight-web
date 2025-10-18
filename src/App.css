@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    margin: 0;
+    padding: 0;
+    background-color: #F8F8FF; 
+    color: #361800; 
+    min-height: 100vh;
+}
+
+/* FIX: Main content wrapper now pushes content below the fixed Navbar */
+.main-content-wrapper {
+    padding-top: 60px; /* Must match the Navbar's height */
+    min-height: calc(100vh - 120px); /* 100vh minus Navbar/Footer */
+    display: block;
+}
+
+a, button {
+    transition: all 0.3s ease;
+    text-decoration: none;
+}

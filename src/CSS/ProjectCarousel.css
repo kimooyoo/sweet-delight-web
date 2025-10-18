@@ -1,0 +1,108 @@
+/* src/CSS/ProjectCarousel.css */
+
+.carousel-page-container {
+    padding: 60px 20px 100px; /* Increased bottom padding to protect the footer */
+    text-align: center;
+    background-color: #F8F8FF; 
+    font-family: 'Arial', sans-serif;
+}
+
+.carousel-page-title {
+    font-size: 2.5rem;
+    color: #FFC0CB; 
+    margin-bottom: 50px;
+}
+
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    margin: 0 auto;
+    
+    /* FIX 1: Restricted width to prevent excessive stretching */
+    max-width: 700px; 
+    min-height: 400px; 
+    
+    transition: background-color 0.5s ease;
+    border-radius: 20px; 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-button {
+    background: none;
+    border: none;
+    font-size: 3rem;
+    color: #361800; 
+    cursor: pointer;
+    padding: 0 15px; /* Adjusted padding to bring buttons closer to the card */
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.carousel-button:hover {
+    color: #FFC0CB; 
+    transform: scale(1.1);
+}
+
+.product-card {
+    background-color: #FFFFFF;
+    border-radius: 15px; 
+    padding: 30px;
+    
+    /* FIX 2: Set specific width to define the card size */
+    width: 300px; 
+    margin: 0 30px; 
+    
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.product-image-placeholder {
+    font-size: 5rem;
+    margin-bottom: 15px;
+}
+
+.product-name {
+    font-size: 1.8rem;
+    color: #361800;
+    margin-bottom: 10px;
+}
+
+.product-description {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* --- CTA Button for Product --- */
+.add-to-cart-btn {
+    background-color: #A7E9AF; 
+    color: #361800;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px; 
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #79D182; 
+    transform: scale(1.05);
+}
+
+/* --- Dot Navigation (Pagination) --- */
+.dot-navigation {
+    /* FIX 3: Ensures separation from the carousel wrapper */
+    margin-top: 40px; 
+}
+
+.dot {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #E4D3EC; 
+    margin: 0 5px;
+    transition: color 0.3s ease;
+}
+
+.dot.active-dot {
+    color: #FFC0CB; 
+}

@@ -1,0 +1,59 @@
+/* src/CSS/Navbar.css */
+
+/* --- General Structure & Professional Layout --- */
+.navbar {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 10px 40px; 
+    z-index: 10; 
+    background-color: #F2E8A8; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    font-family: 'Poppins', sans-serif; /* Consistent font */
+    position: fixed; /* FIX: Fix the navbar to the top */
+    top: 0;
+    width: 100%;
+}
+
+/* --- Logo Styling --- */
+.navbar-logo a {
+    font-size: 1.8rem; 
+    font-weight: bold;
+    color: #FFC0CB; 
+    text-decoration: none; 
+    letter-spacing: 1px;
+}
+
+/* --- Navigation Links --- */
+.navbar-links a {
+    color: #361800; 
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500; 
+    padding: 8px 15px;
+    margin-left: 15px; /* Reduced margin */
+    transition: all 0.2s ease; 
+    border-radius: 20px; 
+}
+
+/* --- Hover State --- */
+.navbar-links a:hover {
+    background-color: #FFC0CB; 
+    color: #FFFFFF; 
+    transform: translateY(-2px); 
+}
+
+/* --- Cart Link (Call to Action) --- */
+.cart-link {
+    background-color: #A7E9AF; 
+    color: #361800 !important; 
+    font-weight: 700 !important;
+    padding: 8px 12px; /* FIX: Reduced horizontal padding */
+    display: inline-flex; /* Allows icon and text to align */
+    align-items: center;
+    gap: 5px; /* Space between emoji and text */
+}
+
+.cart-link:hover {
+    background-color: #79D182; 
+}

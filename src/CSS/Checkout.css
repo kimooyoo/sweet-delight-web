@@ -1,0 +1,273 @@
+/* src/CSS/Checkout.css */
+
+/* --- GENERAL LAYOUT --- */
+.checkout-container {
+    display: flex;
+    justify-content: center;
+    padding: 50px 40px;
+    background-color: #F8F8FF;
+    font-family: 'Poppins', sans-serif;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.checkout-main-content {
+    flex: 2;
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.checkout-summary-wrapper {
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+}
+
+/* --- Step Indicator (1, 2, 3) --- */
+.step-indicator {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    position: relative;
+    padding: 0 20px;
+}
+
+.step-indicator::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 40px;
+    right: 40px;
+    height: 3px;
+    background-color: #E4D3EC;
+    z-index: 1;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    color: #999;
+    font-weight: 500;
+}
+
+.step-number {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: #E4D3EC;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.step.active .step-number {
+    background-color: #FFC0CB;
+}
+
+.step.active .step-name {
+    color: #FFC0CB;
+}
+
+/* --- Step Content / Forms --- */
+.step-title {
+    font-size: 2rem;
+    color: #361800;
+    margin-bottom: 25px;
+}
+
+.section-header {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #361800;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px; 
+    margin-bottom: 15px;
+    width: 100%; /* Ensure the row uses full width */
+}
+
+.input-group {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- INPUT SIZING FIXES --- */
+.form-row .input-group:nth-child(1),
+.form-row .input-group:nth-child(2) {
+    /* For First Name/Last Name, Email/Phone */
+    width: 50%; 
+}
+
+/* City, State, ZIP Code Proportions */
+/* Target the row with 3 items (assuming the 5th form-row is City/State/Zip) */
+.form-row:nth-child(5) .input-group:nth-child(1) {
+    width: 45%; /* City */
+}
+.form-row:nth-child(5) .input-group:nth-child(2) {
+    width: 30%; /* State */
+}
+.form-row:nth-child(5) .input-group:nth-child(3) {
+    width: 25%; /* ZIP Code */
+}
+
+/* Ensure all inputs fill their assigned container space */
+.form-input-half,
+.form-input-third {
+    width: 100%; 
+}
+/* -------------------------- */
+
+
+.form-input-half,
+.form-input-full,
+.form-input-third {
+    padding: 10px 15px;
+    border: 1px solid #E4D3EC;
+    border-radius: 8px; 
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-input-full { width: 100%; margin-bottom: 15px; }
+
+
+.form-input-half:focus,
+.form-input-full:focus,
+.form-input-third:focus {
+    border-color: #A7E9AF;
+    outline: none;
+    box-shadow: 0 0 3px rgba(167, 233, 175, 0.5);
+}
+
+/* --- Validation Feedback --- */
+.error-message {
+    color: #ff69b4; 
+    font-size: 0.8rem;
+    margin-top: 5px;
+    margin-bottom: 0;
+    font-weight: 600;
+}
+
+/* --- Payment Options --- */
+.payment-option-card {
+    display: block;
+    border: 2px solid #E4D3EC;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.payment-option-card:hover,
+.payment-option-card input:checked + & {
+    border-color: #FFC0CB;
+}
+
+/* --- Action Buttons --- */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.checkout-next-btn,
+.checkout-place-order-btn {
+    background-color: #A7E9AF;
+    color: #361800;
+    font-weight: bold;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.checkout-next-btn:hover,
+.checkout-place-order-btn:hover {
+    background-color: #79D182;
+}
+
+.checkout-prev-btn {
+    background-color: #F2E8A8;
+    color: #361800;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* --- Review Step Layout --- */
+.review-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.review-section {
+    background-color: #F2E8A8;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #E4D3EC;
+}
+
+.review-section h3 {
+    color: #FFC0CB;
+    font-size: 1.3rem;
+    border-bottom: 1px dashed #FFC0CB;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+/* --- Checkout Summary (Right side) --- */
+.checkout-summary {
+    background-color: #F2E8A8;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.summary-title-checkout {
+    font-size: 1.6rem;
+    color: #361800;
+    border-bottom: 2px solid #FFC0CB;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.total-line.final {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #361800;
+    border-top: 2px solid #FFC0CB;
+    padding-top: 10px;
+    margin-top: 15px;
+}
+
+.shipping-cost {
+    color: #79D182;
+    font-weight: bold;
+}

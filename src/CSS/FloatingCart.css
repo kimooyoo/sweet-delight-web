@@ -1,0 +1,317 @@
+/* src/CSS/FloatingCart.css */
+
+/* --- GLOBAL COLORS --- */
+/* Pink: #FFC0CB, Mint: #A7E9AF, Dark Text: #361800, Cream: #F2E8A8, Lavender: #E4D3EC */
+
+/* --- FULL CART PAGE CONTAINER (cart-page-container) --- */
+.cart-page-container {
+    padding: 60px 40px;
+    background-color: #F8F8FF;
+    min-height: calc(100vh - 180px); /* Adjust height to fit between navbar/footer */
+    font-family: 'Poppins', sans-serif;
+}
+
+.cart-header {
+    font-size: 3rem;
+    color: #FFC0CB;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.empty-message {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #361800;
+    padding: 50px;
+}
+
+/* FIX: Ensures side-by-side layout for full page view */
+.cart-page-container .cart-content-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-direction: row; 
+}
+
+/* --- CART LIST SECTION (Shared styles for list/pagination) --- */
+.cart-list-section {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cart-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; 
+    padding-bottom: 15px;
+    border-bottom: 2px solid #FFC0CB;
+    margin-bottom: 15px;
+}
+
+.cart-item-list {
+    flex-grow: 1; /* Allows the list to take up available vertical space */
+}
+
+.cart-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px dashed #E4D3EC;
+}
+
+.cart-item-card:last-child {
+    border-bottom: none;
+}
+
+.item-emoji {
+    font-size: 2rem;
+    margin-right: 15px;
+}
+
+.item-details {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.item-name-cart {
+    font-size: 1.2rem;
+    color: #361800;
+    margin: 0;
+}
+
+.item-price-cart {
+    font-size: 1rem;
+    color: #777;
+    margin: 0;
+}
+
+.remove-btn {
+    background-color: #FFC0CB;
+    color: #361800;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.remove-btn:hover {
+    background-color: #FF92C4;
+    color: #FFFFFF;
+}
+
+
+/* --- CART SUMMARY (Full Page View - Renders beside the list) --- */
+.cart-summary {
+    flex: 1;
+    background-color: #F2E8A8; /* Soft Cream for emphasis */
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    height: fit-content; /* Ensure it only takes up necessary height */
+}
+
+.summary-title {
+    font-size: 1.8rem;
+    color: #361800;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #361800;
+    padding-bottom: 10px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.total-amount {
+    color: #A7E9AF;
+}
+
+.checkout-btn {
+    width: 100%;
+    background-color: #A7E9AF;
+    color: #361800;
+    font-weight: bold;
+    border: none;
+    padding: 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.checkout-btn:hover:not(:disabled) {
+    background-color: #79D182;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* --- PAGINATION CONTROLS --- */
+.cart-pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 15px;
+    margin-top: 10px;
+    border-top: 1px dashed #E4D3EC;
+    gap: 15px;
+}
+
+/* --- MINI-OVERLAY MODE STYLING (cart-overlay-mini) --- */
+.cart-overlay-mini {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px; /* Mini view width */
+    height: 100vh;
+    background-color: #FFFFFF;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.cart-overlay-mini .cart-content-wrapper {
+    flex-direction: column;
+    gap: 15px;
+    padding: 0;
+    width: 100%;
+}
+
+.cart-overlay-mini .cart-header {
+    font-size: 1.8rem;
+    line-height: 1.2; /* Fixes header vertical spacing */
+    margin: 0;
+}
+
+/* Close button positioning fix */
+.cart-overlay-mini .close-btn {
+    align-self: flex-start; 
+    font-size: 1.2rem;
+}
+
+.empty-message-mini {
+    text-align: center;
+    font-size: 1rem;
+    color: #777;
+    padding: 20px 0;
+}
+
+/* Simplified Mini Remove Button */
+.remove-btn-mini {
+    background-color: #FFC0CB;
+    color: #361800;
+    border: none;
+    padding: 3px 6px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    cursor: pointer;
+    line-height: 1; 
+}
+.remove-btn-mini:hover {
+    background-color: #FF92C4;
+    color: #FFFFFF;
+}
+
+/* --- Mini Summary at the Bottom --- */
+.mini-cart-summary {
+    padding: 15px 0 0;
+    border-top: 1px dashed #E4D3EC;
+    margin-top: auto; 
+}
+.mini-summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #361800;
+}
+
+/* Hide full cart summary components in the mini-view */
+.cart-overlay-mini .cart-summary {
+    display: none;
+}
+
+/* src/CSS/FloatingCart.css - Quantity Control Styling */
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 10px;
+    background-color: #F2E8A8; /* Soft Cream background */
+    border-radius: 10px;
+    padding: 2px 0;
+}
+
+.qty-btn {
+    background-color: transparent;
+    border: none;
+    color: #361800;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.qty-btn:hover {
+    background-color: #FFC0CB; /* Pink highlight on hover */
+}
+
+.item-quantity-display {
+    font-weight: bold;
+    color: #361800;
+    padding: 0 2px;
+}
+
+/* src/CSS/FloatingCart.css - Receipt Styles */
+
+/* Section containing all individual items */
+.summary-breakdown {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #FFC0CB; /* Cute dashed separator */
+}
+
+.summary-item-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.summary-item-name {
+    font-weight: 500;
+}
+
+.summary-item-price {
+    font-weight: 600;
+}
+
+/* Ensure the final total stands out */
+.cart-summary .final-total {
+    font-size: 1.8rem; /* Make the final total bigger */
+    padding-top: 10px;
+    margin-bottom: 30px;
+}

@@ -1,0 +1,59 @@
+/* src/components/Welcome.css */
+
+/* --- Main Container & Layout --- */
+.welcome-container {
+    text-align: center;
+    padding: 80px 20px; 
+    min-height: calc(100vh - 120px); 
+    background-color: #F8F8FF; 
+    font-family: 'Arial', sans-serif;
+}
+
+.hero-section {
+    max-width: 800px;
+    margin: 0 auto; 
+}
+
+/* --- Typography --- */
+.welcome-title {
+    font-size: 3.5rem; 
+    color: #FFC0CB; /* Light Pink/Cherry Blossom color */
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.welcome-tagline {
+    font-size: 1.25rem;
+    color: #361800; /* Soft dark text */
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+/* --- Kawaii Art Placeholder --- */
+.kawaii-art-placeholder {
+    font-size: 4rem;
+    margin: 20px 0 40px;
+}
+
+/* --- Call-to-Action (CTA) Button --- */
+.cta-button {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+    background-color: #A7E9AF; /* Soft Mint Green */
+    color: #361800; 
+    border: 3px solid #79D182; 
+    border-radius: 40px; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+.cta-button:hover {
+    background-color: #79D182; 
+    color: #FFFFFF; 
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}

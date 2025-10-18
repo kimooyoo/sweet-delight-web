@@ -1,0 +1,57 @@
+/* src/CSS/FloatingCartIcon.css */
+
+.floating-icon-container {
+    /* Fixed positioning to make it 'float' */
+    position: fixed; 
+    bottom: 30px;
+    right: 30px;
+    
+    /* Kawaii Design */
+    background-color: #A7E9AF; /* Soft Mint Green background */
+    border: 3px solid #79D182;
+    border-radius: 50%;
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000; /* Ensure it is always on top */
+}
+
+.floating-icon-container:hover {
+    background-color: #79D182;
+    transform: scale(1.05);
+}
+
+.icon-emoji {
+    font-size: 1.8rem;
+}
+
+/* Item Count Bubble */
+.item-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #FFC0CB; /* Pink bubble */
+    color: #361800;
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 2px 7px;
+    border-radius: 50%;
+    border: 1px solid white;
+}
+
+/* --- Animation Keyframes --- */
+@keyframes cartPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); } /* Pop bigger in the middle */
+    100% { transform: scale(1); }
+}
+
+/* --- Apply Animation Class --- */
+.pop-animation {
+    animation: cartPop 0.5s ease-in-out;
+}
